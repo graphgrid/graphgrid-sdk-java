@@ -60,6 +60,18 @@ import com.graphgrid.sdk.model.worker.WorkerActivePoliciesRequest;
 import com.graphgrid.sdk.model.worker.WorkerActivePoliciesResponse;
 import com.graphgrid.sdk.support.Endpoints;
 
+/**
+ * Legacy Spring Fuze HTTP client ({@code /1.0/fuze} path shapes + DTOs).
+ *
+ * <p><b>Not</b> a drop-in for graph-ai JSON:API ({@code /1.0/graph-ai/fuze/...}).
+ * Packaging and FE hard-cut use graph-ai directly. NLP/ML JVM modules that still
+ * inject this client are retire blockers — drop those images (GGA-16) rather than
+ * pointing this client at graph-ai without a JSON:API rewrite.
+ *
+ * @deprecated Prefer {@code /1.0/graph-ai/fuze} JSON:API over HTTP; this client
+ *     remains only for in-tree Spring Fuze / NLP / ML JVM processes until removed.
+ */
+@Deprecated
 public class GraphGridFuzeClient extends GraphGridSecurityClientBase implements GraphGridFuze
 {
 

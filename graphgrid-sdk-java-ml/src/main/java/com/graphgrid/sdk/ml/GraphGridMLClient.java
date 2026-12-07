@@ -67,6 +67,17 @@ import com.graphgrid.sdk.ml.model.TrainedModelReport;
 import com.graphgrid.sdk.ml.model.UnloadModelRequest;
 import com.graphgrid.sdk.ml.model.UnloadModelResponse;
 
+/**
+ * Legacy Spring ML HTTP client ({@code /1.0/ml/{cluster}/…} path shapes + DTOs).
+ *
+ * <p><b>Not</b> a drop-in for graph-ai JSON:API ({@code /1.0/graph-ai/ml/...}).
+ * FE has no ML callers; packaging status uses graph-ai. Keep only for in-tree ML
+ * JVM tests until that image is retired (GGA-16).
+ *
+ * @deprecated Prefer {@code /1.0/graph-ai/ml} JSON:API; do not point this client
+ *     at graph-ai without a JSON:API rewrite.
+ */
+@Deprecated
 public class GraphGridMLClient extends GraphGridSecurityClientBase implements GraphGridML
 {
 
